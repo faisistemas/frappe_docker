@@ -1,0 +1,10 @@
+{
+  "db_host": "mariadb",
+  "db_name": "_c1b793fbc787ff01",
+  "db_password": "6XHCNbrauYjYURBD",
+  "db_type": "mariadb",
+  "default_site": "mysite.local",
+  "redis_cache": "redis://redis-cache:6379",
+  "redis_queue": "redis://redis-cache:6379",
+  "redis_socketio": "redis://redis-cache:6379"
+}

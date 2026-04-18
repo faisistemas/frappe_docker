@@ -1,0 +1,45 @@
+services:
+  mariadb:
+    image: mariadb:10.6
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+  redis-cache:
+    image: redis:6.2
+    restart: always
+
+  frontend:
+    ports:
+      - "80:8080"
+    volumes:
+      - ./sites:/home/frappe/frappe-bench/sites   # monta os assets
+
+  backend:
+    environment:
+      REDIS_CACHE: redis://redis-cache:6379
+      REDIS_QUEUE: redis://redis-cache:6379
+      REDIS_SOCKETIO: redis://redis-cache:6379
+
+  websocket:
+    environment:
+      REDIS_CACHE: redis://redis-cache:6379
+      REDIS_QUEUE: redis://redis-cache:6379
+      REDIS_SOCKETIO: redis://redis-cache:6379
+
+  queue-long:
+    environment:
+      REDIS_CACHE: redis://redis-cache:6379
+      REDIS_QUEUE: redis://redis-cache:6379
+      REDIS_SOCKETIO: redis://redis-cache:6379
+
+  queue-short:
+    environment:
+      REDIS_CACHE: redis://redis-cache:6379
+      REDIS_QUEUE: redis://redis-cache:6379
+      REDIS_SOCKETIO: redis://redis-cache:6379
+
+volumes:
+  mariadb_data:
